@@ -6,6 +6,22 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Security
+
+- **pyo3 moves from 0.22.6 to 0.29.3, and the minimum Rust from 1.82 to
+  1.83.** 0.22.6 carries three advisories, each fixed by 0.29:
+  GHSA-36hh-v3qg-5jq4 (an out-of-bounds read in the `nth` methods of the
+  list and tuple iterators), GHSA-chgr-c6px-7xpp (a missing `Sync` bound on
+  `PyCFunction::new_closure`) and GHSA-pph8-gcv7-4qj5 (an unterminated read
+  in `PyString::from_object`). The kernel uses none of those functions: its
+  one entry point takes integers and a short string. But a wheel that bundles
+  a flagged version shows up in every scanner, and 0.29 is the first version
+  without them. It needs Rust 1.83, released in November 2024, so the floor
+  job builds with 1.83; pyo3 0.30 needs 1.85 and brings nothing more here.
+  The one code change is the rename of `allow_threads` to `detach`, which
+  releases the GIL in the same way. After the move, OSV reports no advisory
+  for any of the 21 crates in `Cargo.lock`.
+
 ### Added
 
 - **A DOI.** Zenodo archives every release from 0.6.1 on, and

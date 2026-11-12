@@ -19,7 +19,7 @@ is the switch to reach for when comparing the two.
 
 ## Build it in a checkout
 
-Requires a Rust toolchain (<https://rustup.rs>) at 1.82 or newer. An editable
+Requires a Rust toolchain (<https://rustup.rs>) at 1.83 or newer. An editable
 install compiles it automatically when cargo is on PATH:
 
 ```bash

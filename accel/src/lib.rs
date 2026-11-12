@@ -87,14 +87,14 @@ fn fold_add(
             let patches = std::slice::from_raw_parts(patches_ptr as *const f32, patches_len);
             let out = std::slice::from_raw_parts_mut(out_ptr as *mut f32, out_len);
             let k = kernel_ptr.map(|p| std::slice::from_raw_parts(p as *const f32, kernel_len));
-            py.allow_threads(|| kernel::fold_add(patches, out, l, c, ph, pw, h, w, sh, sw, k));
+            py.detach(|| kernel::fold_add(patches, out, l, c, ph, pw, h, w, sh, sw, k));
         },
         "f64" => unsafe {
             // SAFETY: same contract as the f32 arm.
             let patches = std::slice::from_raw_parts(patches_ptr as *const f64, patches_len);
             let out = std::slice::from_raw_parts_mut(out_ptr as *mut f64, out_len);
             let k = kernel_ptr.map(|p| std::slice::from_raw_parts(p as *const f64, kernel_len));
-            py.allow_threads(|| kernel::fold_add(patches, out, l, c, ph, pw, h, w, sh, sw, k));
+            py.detach(|| kernel::fold_add(patches, out, l, c, ph, pw, h, w, sh, sw, k));
         },
         _ => unreachable!("dtype was checked above"),
     }
