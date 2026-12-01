@@ -190,7 +190,7 @@ jobs:
 
       # Pinned exactly: cibuildwheel publishes v4.2.0 and v4.2 but no bare
       # `v4` alias, so `@v4` is a 404 that fails the job before any step runs.
-      - uses: pypa/cibuildwheel@v4.2.0
+      - uses: pypa/cibuildwheel@v4.3.5
         env:
           CIBW_ARCHS: ${{ matrix.archs }}
 
@@ -252,7 +252,7 @@ jobs:
         # commit's image is the build of release/v1 that has published every
         # release through Trusted Publishing; the tag v1.14.2 names a separate
         # build of the same commit.
-        uses: pypa/gh-action-pypi-publish@dc37677b2e1c63e2034f94d8a5b11f265b73ba33  # v1.14.2
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086  # v1.14.3
         with:
           # A file already on PyPI is a no-op instead of a hard failure.
           # Without this, re-running the pipeline fails here and
@@ -284,7 +284,7 @@ jobs:
         id: ver
         run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
       - name: Create Release + attach assets
-        uses: softprops/action-gh-release@v3.0.3
+        uses: softprops/action-gh-release@v3.0.4
         with:
           name: "PatchCraft ${{ github.ref_name }}"
           body: |
